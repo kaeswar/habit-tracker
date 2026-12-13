@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>K’s Habit Tracker</title>
+<meta name="claude:search" content="A clickable phone app mockup of a minimal habit tracker. A person marks each habit done, partial or missed, fills in yesterday, adds or edits habits with daily, weekday, every-few-days or times-a-week patterns, extends end dates, switches between light and dark, and reads reports with days followed, consistency and a calendar. White or near-black with green, Inter type, sample data that resets on reload.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--field:light-dark(#14524a,#0a1f1c);--on:light-dark(#fff,#e9f2f0);
+--bg:light-dark(#fff,#121716);--ink:light-dark(#14201e,#ecf2f0);--mute:light-dark(#566562,#a0afac);
+--line:light-dark(#dfe5e3,#2c3634);--soft:light-dark(#f2f5f4,#1c2422);
+--acc:light-dark(#14665a,#5cc4b0);--onacc:light-dark(#fff,#08211d);--tint:light-dark(#a9d8ce,#23594f);
+--bad:light-dark(#a8401c,#f09a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--field);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main:focus-visible{outline:0}
+h1,h2,h3,p,ul{margin:0}
+svg{display:block}
+.stage{min-height:100%;display:grid;grid-template-columns:minmax(0,340px) 390px;gap:clamp(24px,6vw,96px);justify-content:center;align-items:center;padding:24px 20px}
+.notes{color:var(--on)}
+.notes h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
+.notes li{margin:0 0 12px}.notes ul{padding-left:20px;margin:12px 0 20px}
+.phone[data-mode=dark]{color-scheme:dark}.phone[data-mode=light]{color-scheme:light}
+.phone{color:var(--ink);height:min(820px,calc(100vh - 48px));min-height:480px;background:var(--bg);border-radius:36px;border:8px solid #0a1513;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 24px 60px #0006}
+main{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:20px 20px 28px;outline:0}
+header{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+header>div{flex:1}
+h2{font-size:28px;line-height:1.15;letter-spacing:-.015em;overflow-wrap:anywhere}
+h3{font-size:16px;font-weight:600;margin:28px 0 8px}
+.m{color:var(--mute);font-size:14px}
+.ic{width:44px;display:grid;place-items:center;border-radius:12px;flex:none}
+.ic.add{background:var(--acc);color:var(--onacc)}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border-radius:9px;font-weight:500;color:var(--mute);padding:0 6px}
+.seg [aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0003}
+.prog{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.hab{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hab .nm{flex:1;text-align:left;padding:0}
+.nm b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.st{display:flex;gap:6px;flex:none}
+.st button,.st span{width:44px;height:44px}
+.st button{display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);color:var(--mute)}
+.st [aria-pressed=true].s1{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.st [aria-pressed=true].s5{background:var(--tint);border-color:var(--acc);color:var(--ink)}
+.st [aria-pressed=true].s0{border-color:var(--bad);color:var(--bad);border-width:2px}
+.call{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:16px;text-align:left}
+.call b,.lk{color:var(--acc);font-weight:600}
+.off{display:flex;justify-content:space-between;gap:12px;padding:0;width:100%;align-items:center;text-align:left}
+.app{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:2px}
+.figs{display:grid;grid-template-columns:auto 1fr;gap:28px;margin:22px 0 4px}
+.big{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.035em;margin-bottom:6px;white-space:nowrap}.big small{font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--mute)}
+.rep .m{font-weight:400}
+.cnt{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px}
+.cnt span{display:flex;align-items:center;gap:7px}
+.k{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--acc);flex:none}.k.d{background:var(--acc)}.k.p{background:linear-gradient(to top,var(--tint) 50%,transparent 50%)}.k.x{border-color:var(--bad)}
+.wk{display:flex;gap:10px;align-items:flex-end}
+.wk div{flex:1;text-align:center;font-size:13px;color:var(--mute)}
+.wk b{color:var(--ink);font-weight:600}
+.wk .col{height:96px;display:flex;align-items:flex-end;margin:4px 0}.wk .col i{display:block;width:100%;background:var(--tint);border-radius:6px 6px 0 0;min-height:2px}
+.wk div:last-child .col i{background:var(--acc)}
+.rep{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+.rep>span{display:flex;justify-content:space-between;gap:12px}.rep b{font-weight:600;overflow-wrap:anywhere}.rep .bar{display:block;margin-top:8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:14px}
+.cal i{font-style:normal;color:var(--mute);font-size:13px}
+.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;color:var(--mute);border:1.5px solid transparent}
+.cal .d{background:var(--acc);color:var(--onacc);font-weight:600}
+.cal .p{background:linear-gradient(to top,var(--tint) 50%,transparent 50%);border-color:var(--acc);color:var(--ink)}
+.cal .x{border-color:var(--bad);color:var(--bad)}
+.cal .n{border:1.5px dashed var(--mute);color:var(--ink)}
+.mon{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:24px 0}dt{color:var(--mute)}dd{margin:0;text-align:right}
+.btn{width:100%;border-radius:12px;font-weight:600;min-height:50px;padding:0 16px;background:var(--soft);margin-top:10px}
+.btn.pri{background:var(--acc);color:var(--onacc)}.btn.bad{color:var(--bad)}
+label,legend{font-weight:600;display:block;padding:0;margin-bottom:8px}
+fieldset{border:0;padding:0;margin:0}
+.f{margin-bottom:24px}
+input[type=text],input[type=date],input[type=time]{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px;font-size:16px}
+input:disabled{background:var(--soft);color:var(--mute)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch{border:1.5px solid var(--line);border-radius:12px;font-weight:500;padding:0 8px}
+.ch[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.dys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}.dys .ch{padding:0}
+.stp{display:flex;align-items:center;justify-content:space-between;margin-top:10px;background:var(--soft);border-radius:12px;padding:4px}
+.stp button{width:48px;font-size:22px}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.chs .ch{padding:0 14px}
+.err{color:var(--bad);font-weight:500;margin-bottom:12px}
+nav{display:flex;border-top:1px solid var(--line);flex:none;padding:4px 12px}
+nav button{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;min-height:52px;font-weight:500;color:var(--mute)}
+nav [aria-current]{color:var(--acc);font-weight:600}
+.toast{position:absolute;left:16px;right:16px;bottom:74px;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 6px 4px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px}
+.toast[hidden]{display:none}.toast button{font-weight:700;padding:0 12px}
+.emp{padding:48px 0;text-align:center}
+@media(max-width:699px){.stage{display:block;padding:0;height:100%}.notes{display:none}.phone{height:100%;min-height:0;border:0;border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+<section class="notes">
+<h1>K’s Habit Tracker</h1>
+<p>This is a clickable mockup. The habit rules and scoring are real. Reminders don’t ring here. Things to try:</p>
+<ul>
+<li>Mark a habit done, partial or missed. Tap again to clear it.</li>
+<li>Fill in the blank from yesterday, then watch Reports change.</li>
+<li>Switch between light and dark with the button beside +.</li>
+<li>Add a habit with each of the four patterns.</li>
+<li>In Reports, open No sugar, which has ended, and extend it.</li>
+</ul>
+<p>The habits and history are samples. Reloading resets them.</p>
+</section>
+<div class="phone"><main id="app" tabindex="-1"></main><div class="toast" id="toast" role="status" hidden></div><nav id="nav"></nav></div>
+</div>
+<script>
+{
+const DAY=864e5, WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY};
+const fmt=(n,o={day:'numeric',month:'short'})=>new Date(n*DAY).toLocaleDateString('en-GB',{...o,timeZone:'UTC'});
+const full=n=>fmt(n,{day:'numeric',month:'short',year:'numeric'});
+const iso=n=>new Date(n*DAY).toISOString().slice(0,10), parse=s=>s?Date.parse(s)/DAY:null;
+const wd=n=>(n+3)%7, monday=n=>n-wd(n);
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const last=h=>h.segs[h.segs.length-1], ended=h=>last(h).to!=null&&last(h).to<today();
+const segOn=(h,d)=>h.segs.find(s=>d>=s.from&&(s.to==null||d<=s.to));
+const num=n=>Number.isInteger(n)?n:n.toFixed(1);
+
+const dueIn=(s,d)=>s.p.t=='day'||s.p.t=='week'||(s.p.t=='wd'?s.p.days.includes(wd(d)):(d-s.from)%s.p.n==0);
+const due=(h,d)=>{const s=segOn(h,d);return !!s&&dueIn(s,d)};
+const weekOf=(h,s,d)=>{const a=Math.max(monday(d),s.from),b=Math.min(monday(d)+6,s.to??Infinity);let pts=0,done=0,part=0;
+  for(let i=a;i<=b;i++){const e=h.log[i];if(e){pts+=e;e==1?done++:part++}}
+  return{a,b,pts,done,part,goal:Math.round(s.p.n*(b-a+1)/7)}};
+const score=(h,a,b)=>{const r={pts:0,exp:0,fol:0,done:0,part:0,miss:0},T=today();
+  for(const s of h.segs){
+    if(s.p.t=='week'){for(let w=monday(s.from);;w+=7){if(s.to!=null&&w>s.to)break;const k=weekOf(h,s,w<s.from?s.from:w);if(k.b>=T)break;
+      if(k.b<a||k.b>b||!k.goal)continue;r.pts+=Math.min(k.goal,k.pts);r.exp+=k.goal;r.fol+=Math.min(k.goal,k.done);r.done+=k.done;r.part+=k.part;r.miss+=Math.max(0,k.goal-k.done-k.part)}continue}
+    for(let d=Math.max(a,s.from);d<=Math.min(b,T,s.to??Infinity);d++){if(!dueIn(s,d))continue;const e=h.log[d];if(e==null&&d==T)continue;
+      r.exp++;r.pts+=e||0;e==1?(r.done++,r.fol++):e==.5?r.part++:r.miss++}}
+  return r};
+const total=(a,b)=>habits.map(h=>score(h,a,b)).reduce((x,y)=>{for(const k in x)x[k]+=y[k];return x},{pts:0,exp:0,fol:0,done:0,part:0,miss:0});
+const pct=r=>r.exp?Math.round(100*r.pts/r.exp):null, show=r=>r.exp?pct(r)+'%':'–';
+const pat=p=>p.t=='day'?'Every day':p.t=='wd'?p.days.map(i=>WD[i]).join(', '):p.t=='n'?(p.n==2?'Every other day':`Every ${p.n} days`):p.n==1?'Once a week':`${p.n} times a week`;
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const T0=today();
+const mk=(id,name,p,from,to,rem,good)=>{const h={id,name,rem,segs:[{from,to,p}],log:{}};
+  for(let d=from;d<T0&&(to==null||d<=to);d++)if(due(h,d)){const r=rnd();if(p.t=='week'){if(r<good)h.log[d]=r<good*.85?1:.5}else h.log[d]=r<good?1:r<good+.12?.5:0}
+  return h};
+let habits=[
+  mk(1,'Read 20 minutes',{t:'day'},T0-52,null,'21:30',.8),
+  mk(2,'Meditate',{t:'day'},T0-38,T0+27,'06:30',.62),
+  mk(3,'Gym',{t:'wd',days:[0,2,4]},T0-45,null,'18:00',.75),
+  mk(4,'Run',{t:'week',n:3},monday(T0)-35,null,'',.42),
+  mk(5,'Water the plants',{t:'n',n:3},T0-30,null,'08:00',.85),
+  mk(6,'No sugar',{t:'day'},T0-35,T0-6,'',.7)];
+habits[0].log[T0]=1;delete habits[1].log[T0-1];
+let nextId=7, view={v:'today'}, back=0, range=30, draft=null, undo=null, timer;
+
+const I={moon:'<path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',done:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',part:'<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 000 15z" fill="currentColor"/>',miss:'<path d="M7 7l10 10M17 7L7 17"/>',plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',today:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/>',rep:'<path d="M5 20v-7M12 20V5M19 20v-10"/>'};
+const ic=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const bar=p=>`<span class="bar"><i style="width:${p||0}%"></i></span>`;
+const counts=r=>`<div class="cnt"><span><i class="k d"></i>${r.done} done</span><span><i class="k p"></i>${r.part} partial</span><span><i class="k x"></i>${r.miss} missed</span></div>`;
+const btn=(on,attr,txt,cls='')=>`<button type="button" class="${cls}" aria-pressed="${!!on}" ${attr}>${txt}</button>`;
+
+const phone=document.querySelector('.phone');
+try{const m=localStorage.getItem('mode');if(m)phone.dataset.mode=m}catch{}
+const isDark=()=>{const m=phone.dataset.mode||document.documentElement.dataset.theme;return m?m=='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const figs=(r,unit)=>`<div class="figs"><div><p class="big">${show(r)}</p><p class="m">Consistency</p></div><div><p class="big">${r.fol}<small> of ${r.exp}</small></p><p class="m">${unit} followed</p></div></div>`;
+const unit=h=>h.segs.some(s=>s.p.t=='week')?'times':'days';
+
+const V={
+today(){const T=today(),d=T-back,list=habits.filter(h=>due(h,d)),n=list.filter(h=>h.log[d]!=null).length;
+  const rest=habits.filter(h=>!due(h,d)&&!ended(h)&&last(h).from<=d),soon=habits.filter(h=>last(h).from>d&&!due(h,d));
+  const gap=back?[]:habits.filter(h=>due(h,T-1)&&segOn(h,T-1).p.t!='week'&&h.log[T-1]==null);
+  const nx=h=>{for(let i=d+1;i<d+400;i++)if(due(h,i))return i};
+  const dk=isDark();
+  return `<header><div><p class="app">K’s Habit Tracker</p><h2>${back?'Yesterday':'Today'}</h2><p class="m">${fmt(d,{weekday:'long',day:'numeric',month:'long'})}</p></div><button class="ic" data-theme-to="${dk?'light':'dark'}" id="th" aria-label="Switch to ${dk?'light':'dark'} theme">${ic(dk?'sun':'moon')}</button><button class="ic add" data-go="form" id="add" aria-label="Add habit">${ic('plus')}</button></header>
+  <div class="seg">${btn(back,'data-back="1" id="b1"','Yesterday')}${btn(!back,'data-back="0" id="b0"','Today')}</div>
+  ${list.length?`<div class="prog">${bar(100*n/list.length)}<span class="m">${n} of ${list.length} logged</span></div>`:''}
+  ${list.map(h=>{const s=segOn(h,d),e=h.log[d],w=s.p.t=='week',k=w&&weekOf(h,s,d);
+    const sub=w?(k.goal?`${num(k.pts)} of ${k.goal} this week`:'Counts from Monday'):e==null?(back?'Missed, no entry':pat(s.p)):e==1?'Done':e?'Partial':'Missed';
+    const b=(v,c,i,t)=>btn(e===v,`data-log="${h.id}" data-val="${v}" id="l${h.id}${c}" aria-label="${t}: ${esc(h.name)}" title="${t}"`,ic(i),c);
+    return `<div class="hab"><button class="nm" data-go="detail" data-id="${h.id}" id="n${h.id}"><b>${esc(h.name)}</b><span class="m">${sub}</span></button><div class="st">${b(1,'s1','done','Done')}${b(.5,'s5','part','Partial')}${w?'<span></span>':b(0,'s0','miss','Missed')}</div></div>`}).join('')||`<p class="emp m">Nothing due ${back?'yesterday':'today'}.</p>`}
+  ${gap.length?`<button class="call" data-back="1" id="fill"><span>No entry yesterday: ${gap.map(h=>esc(h.name)).join(', ')}</span><b>Fill in</b></button>`:''}
+  ${rest.length+soon.length?`<h3>Not due</h3>${[...rest,...soon].map(h=>{const x=nx(h);return `<button class="off" data-go="detail" data-id="${h.id}" id="o${h.id}"><span>${esc(h.name)}</span><span class="m">${x?'Next '+fmt(x,{weekday:'short',day:'numeric',month:'short'}):''}</span></button>`}).join('')}`:''}`},
+reports(){const T=today(),a=range?T-range:0,r=total(a,T),m=monday(T);
+  const wk=[6,5,4,3,2,1].map(i=>({s:m-7*i,r:total(m-7*i,m-7*i+6)}));
+  return `<header><div><h2>Reports</h2></div></header>
+  <div class="seg">${[[7,'7 days'],[30,'30 days'],[0,'All']].map(([v,t])=>btn(range==v,`data-range="${v}" id="r${v}"`,t)).join('')}</div>
+  ${figs(r,'Check-ins')}${counts(r)}
+  <h3>Last six full weeks</h3><div class="wk">${wk.map(w=>`<div><b>${show(w.r)}</b><span class="col"><i style="height:${pct(w.r)||0}%"></i></span>${fmt(w.s).replace(' ','<br>')}</div>`).join('')}</div>
+  <h3>By habit</h3>${habits.map(h=>{const q=score(h,a,T);return `<button class="rep" data-go="detail" data-id="${h.id}" id="p${h.id}"><span><b>${esc(h.name)}</b><b>${show(q)}</b></span><span class="m"><span>${ended(h)?'Ended '+fmt(last(h).to):pat(last(h).p)}</span><span>${q.exp?`${q.fol} of ${q.exp} ${unit(h)}`:'No results yet'}</span></span>${bar(pct(q))}</button>`}).join('')||'<p class="emp m">No habits yet.</p>'}`},
+detail(){const T=today(),h=habits.find(x=>x.id==view.id),s=last(h),r=score(h,0,T);
+  const c=new Date(T*DAY),y=c.getUTCFullYear(),mo=c.getUTCMonth()+(view.mo||0),a=Date.UTC(y,mo,1)/DAY,z=Date.UTC(y,mo+1,0)/DAY;
+  let cells='';for(let d=a;d<=z;d++){const e=h.log[d],g=segOn(h,d),on=due(h,d),flex=g&&g.p.t=='week';
+    const k=!on||d>T?'':e==1?'d':e==.5?'p':flex?(d==T?'n':''):e==0?'x':d==T?'n':'x',t={d:'done',p:'partial',x:'missed',n:'pending'}[k]||'';
+    cells+=`<span class="${k}" ${d==a?`style="grid-column:${wd(a)+1}"`:''} title="${fmt(d)}${t?', '+t:''}">${d-a+1}</span>`}
+  return `<header><button class="ic" data-go="${view.from||'reports'}" id="bk" aria-label="Back">${ic('back')}</button><div></div><button class="lk" data-go="form" data-id="${h.id}" id="ed">Edit</button></header>
+  <h2>${esc(h.name)}</h2><p class="m">${pat(s.p)}</p>
+  ${figs(r,unit(h)=='days'?'Days':'Times')}${counts(r)}
+  <div class="mon"><button class="ic" data-mo="-1" id="m1" aria-label="Previous month" ${a<=h.segs[0].from?'disabled style="opacity:.25"':''}>${ic('back')}</button><b>${fmt(a,{month:'long',year:'numeric'})}</b><button class="ic" data-mo="1" id="m2" aria-label="Next month" ${z>=T?'disabled style="opacity:.25"':''}>${ic('next')}</button></div>
+  <div class="cal">${WD.map(x=>`<i>${x}</i>`).join('')}${cells}</div>
+  <dl><dt>Start</dt><dd>${full(h.segs[0].from)}</dd><dt>${ended(h)?'Ended':'End'}</dt><dd>${s.to==null?'No end date':full(s.to)}</dd><dt>Reminder</dt><dd>${h.rem||'Off'}</dd></dl>
+  ${s.to!=null?`<button class="btn pri" data-ext="${h.id}" id="ex">${ended(h)?'Resume for 30 days':'Extend by 30 days'}</button>${ended(h)?`<p class="m" style="margin-top:10px">Starts again today. The days since ${fmt(s.to)} won’t count as missed.</p>`:''}`:''}`},
+form(){const f=draft,T=today(),st=f.id&&f.from<T;
+  const P=[['day','Every day'],['wd','Set weekdays'],['n','Every few days'],['week','Times a week']];
+  return `<header><button class="ic" data-go="close" id="bk" aria-label="Cancel">${ic('miss')}</button><div></div></header><h2 style="margin-bottom:20px">${f.id?'Edit habit':'New habit'}</h2>
+  <form id="frm" novalidate><div class="f"><label for="nm">Name</label><input type="text" id="nm" maxlength="40" autocomplete="off" value="${esc(f.name)}" placeholder="Read 20 minutes"></div>
+  <fieldset class="f"><legend>How often</legend><div class="g2">${P.map(([k,t])=>btn(f.t==k,`data-pt="${k}" id="pt${k}"`,t,'ch')).join('')}</div>
+  ${f.t=='wd'?`<div class="dys">${WD.map((w,i)=>btn(f.days.includes(i),`data-wd="${i}" id="w${i}"`,w,'ch')).join('')}</div>`:''}
+  ${f.t=='n'||f.t=='week'?`<div class="stp"><button type="button" data-st="-1" id="s1" aria-label="Fewer">−</button><b aria-live="polite">${pat({t:f.t,n:f.t=='n'?f.n:f.x})}</b><button type="button" data-st="1" id="s2" aria-label="More">+</button></div>`:''}
+  ${f.id&&st?'<p class="m" style="margin-top:10px">A new pattern applies from today. Past results stay the same.</p>':''}</fieldset>
+  <div class="f"><label for="sd">Start date</label><input type="date" id="sd" min="${iso(T)}" value="${iso(f.from)}" ${st?'disabled':''}></div>
+  <div class="f"><label for="edt">End date</label><div class="chs">${btn(f.to==null,'data-end="" id="e0"','None','ch')}${[30,66,90].map(n=>btn(f.to!=null&&f.to==Math.max(T,f.from)+n-1,`data-end="${n}" id="e${n}"`,n+' days','ch')).join('')}</div><input type="date" id="edt" value="${f.to==null?'':iso(f.to)}"></div>
+  <div class="f"><label for="rm">Reminder</label><div class="chs">${btn(!f.rem,'data-rem="" id="rm0"','Off','ch')}${btn(f.rem,'data-rem="1" id="rm1"','On','ch')}</div>${f.rem?`<input type="time" id="rm" value="${f.rem}">`:''}</div>
+  ${f.err?`<p class="err" role="alert">${f.err}</p>`:''}
+  <button class="btn pri" id="sv">${f.id?'Save changes':'Add habit'}</button>
+  ${f.id?(f.del?`<p style="margin-top:20px">Delete this habit and all its history?</p><div class="g2"><button type="button" class="btn" data-del="0" id="d0">Keep it</button><button type="button" class="btn bad" data-del="2" id="d2">Delete</button></div>`:'<button type="button" class="btn bad" data-del="1" id="d1">Delete habit</button>'):''}</form>`}};
+
+const app=document.getElementById('app'),nav=document.getElementById('nav'),toast=document.getElementById('toast');
+const draw=top=>{const id=document.activeElement?.id,y=app.scrollTop;app.innerHTML=V[view.v]();
+  nav.style.display=view.v=='form'?'none':'';
+  const tab=view.v=='detail'?view.from:view.v;
+  nav.innerHTML=[['today','Today','today'],['reports','Reports','rep']].map(([v,t,i])=>`<button data-go="${v}" id="t${v}" ${tab==v?'aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
+  app.scrollTop=top?0:y;(document.getElementById(id)||app).focus({preventScroll:true})};
+const say=(t,fn)=>{undo=fn;toast.innerHTML=`<span>${esc(t)}</span><button data-undo="1">Undo</button>`;toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,6000)};
+const keep=t=>{const old=structuredClone(habits);say(t,()=>{habits=old;if(view.id&&!habits.some(h=>h.id==view.id))view={v:'today'}})};
+const open=h=>{const T=today(),s=h&&last(h),p=s?.p||{t:'day'};
+  draft={id:h?.id,name:h?.name||'',t:p.t,days:p.days?[...p.days]:[0,1,2,3,4],n:p.t=='n'?p.n:2,x:p.t=='week'?p.n:3,from:h?h.segs[0].from:T,to:s?.to??null,rem:h?.rem||'',ret:view}};
+const save=()=>{const f=draft,T=today(),name=f.name.trim(),p=f.t=='day'?{t:'day'}:f.t=='wd'?{t:'wd',days:[...f.days].sort()}:{t:f.t,n:f.t=='n'?f.n:f.x};
+  const h=habits.find(x=>x.id==f.id),s=h&&last(h),newP=h&&JSON.stringify(p)!=JSON.stringify(s.p),newTo=h&&f.to!==s.to;
+  const bad=m=>{f.err=m;draw();app.scrollTop=app.scrollHeight};
+  if(!name)return bad('Give the habit a name.');
+  if(f.t=='wd'&&!f.days.length)return bad('Pick at least one weekday.');
+  if(f.from==null||Number.isNaN(f.from))return bad('Pick a start date.');
+  if((!h||f.from>=T)&&f.from<T)return bad('The start date can’t be in the past.');
+  if(f.to!=null&&f.to<f.from)return bad('The end date is before the start date.');
+  if(h&&newTo&&f.to!=null&&f.to<T)return bad('The end date can’t be in the past.');
+  if(h&&ended(h)&&newP&&!newTo)return bad('This habit has ended. Set a new end date to resume it.');
+  keep(h?'Changes saved':'Habit added');
+  if(!h)habits.push({id:nextId++,name,rem:f.rem,segs:[{from:f.from,to:f.to,p}],log:{}});
+  else{h.name=name;h.rem=f.rem;
+    if(h.segs[0].from>=T&&h.segs.length==1)h.segs=[{from:f.from,to:f.to,p}];
+    else if(ended(h)){if(newTo)h.segs.push({from:T,to:f.to,p})}
+    else if(newP){if(s.from==T)s.p=p;else{s.to=T-1;h.segs.push({from:T,to:f.to,p})}last(h).to=f.to}
+    else s.to=f.to}
+  view=h?f.ret:{v:'today'};if(!h)back=0;draw(1)};
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const D=b.dataset,T=today(),f=draft;
+  if(D.go){const h=habits.find(x=>x.id==D.id);
+    if(D.go=='close')view=f.ret;
+    else if(D.go=='form'){open(h);view={v:'form'}}
+    else if(D.go=='detail')view={v:'detail',id:h.id,from:view.v};
+    else view={v:D.go};
+    return draw(1)}
+  if(D.themeTo){phone.dataset.mode=D.themeTo;try{localStorage.setItem('mode',D.themeTo)}catch{}return draw()}
+  if(D.back!=null){back=+D.back;return draw(1)}
+  if(D.range!=null){range=+D.range;return draw()}
+  if(D.mo){view.mo=(view.mo||0)+ +D.mo;return draw()}
+  if(D.log){const h=habits.find(x=>x.id==D.log),d=T-back,v=+D.val;if(h.log[d]===v)delete h.log[d];else h.log[d]=v;return draw()}
+  if(D.undo){undo();toast.hidden=true;return draw()}
+  if(D.ext){const h=habits.find(x=>x.id==D.ext),s=last(h);if(ended(h)){keep('Resumed for 30 days');h.segs.push({from:T,to:T+29,p:s.p})}else{keep('Extended to '+fmt(s.to+30));s.to+=30}return draw()}
+  if(!f||view.v!='form')return;
+  if(D.pt){f.t=D.pt;f.err='';draw()}
+  else if(D.wd){const i=+D.wd;f.days=f.days.includes(i)?f.days.filter(x=>x!=i):[...f.days,i];draw()}
+  else if(D.st){const k=f.t=='n'?'n':'x';f[k]=Math.min(k=='n'?30:6,Math.max(k=='n'?2:1,f[k]+ +D.st));draw()}
+  else if(D.end!=null){f.to=D.end?Math.max(T,f.from)+ +D.end-1:null;draw()}
+  else if(D.rem!=null){f.rem=D.rem?f.rem||'20:00':'';draw()}
+  else if(D.del=='2'){keep('Habit deleted');habits=habits.filter(h=>h.id!=f.id);view={v:'today'};draw(1)}
+  else if(D.del){f.del=D.del=='1';draw();app.scrollTop=app.scrollHeight}});
+app.addEventListener('input',e=>{const t=e.target,f=draft;if(t.id=='nm')f.name=t.value;if(t.id=='sd'&&t.value)f.from=parse(t.value);if(t.id=='edt')f.to=parse(t.value);if(t.id=='rm')f.rem=t.value});
+app.addEventListener('submit',e=>{e.preventDefault();save()});
+draw(1);
+}
+</script>
+</body>
+</html>

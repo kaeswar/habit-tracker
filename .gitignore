@@ -1,0 +1,7 @@
+# Built from app/ with: flutter build apk --release
+/release/*.apk
+
+# Signing keys never belong here
+*.jks
+*.keystore
+key.properties

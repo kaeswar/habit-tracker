@@ -1,0 +1,26 @@
+Hi! I made a small habit tracker app for Android: *K's Habit Tracker* (version 1.0.2, about 50 MB). It needs Android 7 or newer and doesn't work on iPhone.
+
+*How to install*
+1. Download the attached file and tap it.
+2. If Android says it can't install unknown apps, tap *Settings*, turn on *Allow from this source*, then go back.
+3. Tap *Install*. If Play Protect offers to scan the app, let it.
+4. Open the app and tap *+* to add your first habit.
+5. If you set a reminder, tap *Allow* when it asks to send notifications.
+
+You can turn "Allow from this source" off again afterwards.
+
+*Reminder sound*
+Tap the bell on the Today screen:
+- Standard: a 5-second tone, quiet when your phone is on silent
+- Alarm: rings for up to 1 minute, even on silent
+
+*Your data*
+It stays on your phone. The app has no internet access, so I can't see your habits. It also means that if you uninstall the app or lose your phone, your habits are gone. Save a backup now and then: Reports > Backup icon > Save a backup.
+
+*If you see a security warning*
+The app isn't on the Play Store, so your phone or antivirus may warn you. Norton flagged it as suspicious on my own phone. If you get a warning, send me a screenshot before going ahead. It's fine to skip the app if you're not comfortable.
+
+*Updates*
+I'll send you a new file. Install it over the old one and don't uninstall first, or you'll lose your habits.
+
+Only install the app if the file came directly from me. Tell me if anything doesn't work!

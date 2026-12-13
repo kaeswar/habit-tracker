@@ -1,0 +1,1 @@
+enum AlertStyle { standard, alarm }
