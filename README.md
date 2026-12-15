@@ -24,7 +24,7 @@
 
 ## Install
 
-The app is not on the Play Store. Builds are shared as an APK file.
+The app is not on the Play Store. **[Download the latest APK](https://github.com/kaeswar/habit-tracker/releases/latest)** from Releases.
 
 1. Open the APK on your phone. Android 7 or newer is needed.
 2. If Android blocks unknown apps, allow installs from that source and go back.
