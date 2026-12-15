@@ -45,6 +45,19 @@ flutter build apk --release
 
 The code layout is described in [app/README.md](app/README.md).
 
+## Buy me a coffee ☕
+
+If the app helps you, you can buy me something by UPI. It's optional, and the app stays free.
+
+UPI ID: **`kaeswar@oksbi`**
+
+Scan a code with any UPI app (GPay, PhonePe, Paytm, BHIM). The amount is filled in for you.
+
+| Breakfast | Lunch | Beer | Buffet |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/upi/upi-50.png" width="150" alt="Pay Rs 50 by UPI"> | <img src="docs/upi/upi-100.png" width="150" alt="Pay Rs 100 by UPI"> | <img src="docs/upi/upi-300.png" width="150" alt="Pay Rs 300 by UPI"> | <img src="docs/upi/upi-500.png" width="150" alt="Pay Rs 500 by UPI"> |
+| ₹50 | ₹100 | ₹300 | ₹500 |
+
 ## Privacy
 
 The app has no internet permission, so nothing leaves your phone. If you uninstall the app or lose your phone without a backup file, your habits are gone.
