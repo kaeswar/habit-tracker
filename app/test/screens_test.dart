@@ -236,6 +236,10 @@ void main() {
     await tapOn(tester, find.byTooltip('Reminder sound'));
     await shoot(tester, 'small_reminder_sound');
     await tapOn(tester, find.byType(BackButton));
+    await tapOn(tester, find.byTooltip('Buy me a coffee'));
+    expect(find.text('kaeswar@okicici'), findsOneWidget);
+    await shoot(tester, 'small_donate');
+    await tapOn(tester, find.byType(BackButton));
     await tapOn(tester, find.text('Reports'));
     await shoot(tester, 'small_reports');
     await tapOn(tester, find.text('Today').first);

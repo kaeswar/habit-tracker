@@ -6,6 +6,7 @@ import '../models/habit.dart';
 import '../models/mark.dart';
 import '../services/habit_book.dart';
 import 'day_format.dart';
+import 'donate_screen.dart';
 import 'habit_detail_screen.dart';
 import 'habit_form_screen.dart';
 import 'reminder_sound_screen.dart';
@@ -99,6 +100,11 @@ class _TodayScreenState extends State<TodayScreen> {
                 child: Text(HabitTrackerApp.name,
                     style: theme.textTheme.titleMedium!.copyWith(color: theme.colorScheme.primary)),
               ),
+            ),
+            IconButton(
+              tooltip: 'Buy me a coffee',
+              icon: const Icon(Icons.coffee_outlined),
+              onPressed: () => DonateScreen.open(context),
             ),
             IconButton(
               tooltip: 'Reminder sound',

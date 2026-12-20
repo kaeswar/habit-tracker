@@ -47,9 +47,9 @@ The code layout is described in [app/README.md](app/README.md).
 
 ## Buy me a coffee ☕
 
-If the app helps you, you can buy me something by UPI. It's optional, and the app stays free.
+The app is free to use. If it helps you, you can buy me something by UPI, any amount you like. In the app, tap the ☕ button on the Today screen.
 
-UPI ID: **`kaeswar@oksbi`**
+UPI ID: **`kaeswar@okicici`**
 
 Scan a code with any UPI app (GPay, PhonePe, Paytm, BHIM). The amount is filled in for you.
 
